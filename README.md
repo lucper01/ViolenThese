@@ -1,12 +1,14 @@
 # ViolenThese — Violentomètre de la thèse
 
-Prototype 0.1 d’un outil de sensibilisation aux violences et dysfonctionnements pouvant survenir durant le doctorat.
+Version de travail 0.2 · Outil de sensibilisation aux violences et dysfonctionnements pouvant survenir durant le doctorat.
 
 ## Fonctionnalités
 
 - 20 situations structurées en quatre niveaux : cadre respectueux, vigilance, alerte, violences et danger.
+- Identité visuelle inspirée du Portfolio : vert profond, crème, surfaces arrondies et quatre couleurs distinctes.
 - Filtrage par thématique, interface responsive et impression PDF.
-- Aucune collecte de données, aucun compte, aucun service tiers.
+- Menu Personnalisation : interface et situations intégralement bilingues (français/anglais), thème clair/sombre/système, texte agrandi, contraste fort, lecture facilitée et réduction des animations.
+- Préférences conservées dans le stockage local du navigateur ; aucun compte, aucune collecte de données personnelles, aucun service tiers.
 
 ## Utilisation
 

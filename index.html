@@ -1,17 +1,96 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Violentomètre de la thèse</title>
-<meta name="description" content="Repérer les situations problématiques dans le doctorat.">
-<link rel="stylesheet" href="style.css">
-<script src="app.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b2f23">
+  <meta name="description" content="Un outil de sensibilisation aux violences et aux relations de travail problématiques pendant le doctorat.">
+  <title>ViolenThese | Le violentomètre de la thèse</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
-<header><div class="wrap"><span class="eyebrow">DOCTORAT · CONDITIONS DE TRAVAIL</span><h1>Violentomètre<br>de la thèse<span>.</span></h1><p>Identifier les comportements, reconnaître les limites et trouver des appuis.</p><a class="cta" href="#echelle">Explorer les situations ↓</a></div></header>
-<main class="wrap">
-<section class="intro"><h2>Un doctorat dans un cadre respectueux</h2><p>La relation d’encadrement repose sur une asymétrie institutionnelle. L’exigence scientifique n’implique ni humiliation, ni contrainte, ni atteinte à l’intégrité. Cet outil de sensibilisation aide à mettre des mots sur des situations vécues ou observées.</p><p class="note">Prototype de sensibilisation, non validé psychométriquement. Les niveaux sont des repères indicatifs, pas un diagnostic ni une qualification juridique.</p></section>
-<section id="echelle" aria-labelledby="titre"><div class="section-head"><div><span class="eyebrow">01 / REPÉRER</span><h2 id="titre">Les situations</h2></div><button id="print" type="button">Imprimer / PDF</button></div><div class="filter"><label for="theme">Thématique</label><select id="theme"><option value="">Toutes les thématiques</option></select></div><div id="levels"></div><noscript>Activez JavaScript pour afficher les situations.</noscript></section>
-<section id="ressources"><span class="eyebrow">02 / SE FAIRE ACCOMPAGNER</span><h2>Vers qui se tourner ?</h2><div class="resources"><article><h3>École doctorale</h3><p>Comité de suivi individuel, direction de l’école doctorale ou personne référente indépendante de l’encadrement.</p></article><article><h3>Établissement et employeur</h3><p>Dispositif de signalement, service de santé au travail, médecine de prévention, représentant·es du personnel ou organisation syndicale.</p></article><article><h3>Soutien extérieur</h3><p>Associations spécialisées, professionnels de santé ou services d’aide aux victimes. En cas de danger immédiat, privilégier la mise en sécurité et les services d’urgence.</p></article></div><p>Il n’est pas nécessaire d’attendre qu’une situation s’aggrave pour en parler. Choisis un interlocuteur avec lequel tu te sens en confiance et renseigne-toi sur les modalités de confidentialité.</p></section>
-</main><footer><div class="wrap">Violentomètre de la thèse · Version de travail 0.1 · Aucune donnée personnelle collectée.</div></footer>
-</body></html>
+  <a class="skip" href="#main" data-i18n="skip">Aller au contenu</a>
+  <header class="masthead">
+    <div class="shell nav">
+      <a class="brand" href="#" aria-label="ViolenThese">
+        <svg class="brand-mark" width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="12" fill="currentColor"/><path d="M11 12h16M11 19h12M11 26h8" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="27" cy="26" r="2.5" fill="#efb87e"/></svg>
+        <span>Violen<span class="brand-accent">These</span><small data-i18n="brandSubtitle">Le violentomètre doctoral</small></span>
+      </a>
+      <nav class="nav-links" data-i18n-aria="navLabel" aria-label="Navigation principale">
+        <a href="#echelle" data-i18n="navScale">Violentomètre</a>
+        <a href="#ressources" data-i18n="navHelp">Ressources</a>
+      </nav>
+      <button id="customize" class="customize" type="button" aria-haspopup="dialog" aria-controls="preferences" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="var(--surface)"/><circle cx="15" cy="12" r="2" fill="var(--surface)"/><circle cx="10" cy="17" r="2" fill="var(--surface)"/></svg>
+        <span data-i18n="customize">Personnalisation</span>
+      </button>
+    </div>
+  </header>
+  <dialog id="preferences" aria-labelledby="pref-title">
+    <div class="pref-heading"><h2 id="pref-title" data-i18n="customize">Personnalisation</h2><button id="close-pref" class="close" type="button" data-i18n-aria="close" aria-label="Fermer">×</button></div>
+    <div class="pref-block">
+      <h3 data-i18n="language">Langue</h3>
+      <div class="segments" role="group" data-i18n-aria="language" aria-label="Langue"><button type="button" data-lang="fr" aria-pressed="true" lang="fr"><span class="flag fr" aria-hidden="true"></span> Français</button><button type="button" data-lang="en" aria-pressed="false" lang="en"><span class="flag en" aria-hidden="true"></span> English</button></div>
+    </div>
+    <div class="pref-block">
+      <h3 data-i18n="appearance">Apparence</h3>
+      <div class="segments" role="group" data-i18n-aria="appearance" aria-label="Apparence"><button type="button" data-theme="light" aria-pressed="true" data-i18n="light">Clair</button><button type="button" data-theme="dark" aria-pressed="false" data-i18n="dark">Sombre</button><button type="button" data-theme="system" aria-pressed="false" data-i18n="system">Système</button></div>
+    </div>
+    <div class="pref-block">
+      <h3 data-i18n="accessibility">Accessibilité</h3>
+      <div class="options">
+        <label><input type="checkbox" data-option="largeText"><span><strong data-i18n="largeText">Texte agrandi</strong><small data-i18n="largeTextHelp">Augmenter la taille du texte.</small></span></label>
+        <label><input type="checkbox" data-option="highContrast"><span><strong data-i18n="highContrast">Contraste fort</strong><small data-i18n="highContrastHelp">Renforcer la distinction entre texte et fonds.</small></span></label>
+        <label><input type="checkbox" data-option="dyslexia"><span><strong data-i18n="dyslexia">Lecture dyslexie</strong><small data-i18n="dyslexiaHelp">Police simple, interlignes et espacements élargis.</small></span></label>
+        <label><input type="checkbox" data-option="reduceMotion"><span><strong data-i18n="reduceMotion">Réduire les animations</strong><small data-i18n="reduceMotionHelp">Désactiver les transitions et le défilement animé.</small></span></label>
+      </div>
+      <div class="pref-actions"><button id="enable-all" type="button" data-i18n="enableAll">Tout cocher</button><button id="reset-all" type="button" data-i18n="resetAll">Tout décocher</button></div>
+      <p class="pref-note" data-i18n="saved">Tes préférences sont enregistrées uniquement sur cet appareil.</p>
+    </div>
+  </dialog>
+  <main id="main">
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <span class="kicker"><span class="dot"></span><span data-i18n="eyebrow">DOCTORAT · CONDITIONS DE TRAVAIL</span></span>
+        <h1 id="hero-title" data-i18n="title">Le violentomètre de la thèse.</h1>
+        <p data-i18n="lead">Identifier les comportements, reconnaître les limites et trouver des appuis.</p>
+        <div class="hero-actions"><a class="button primary" href="#echelle"><span data-i18n="explore">Explorer les situations</span><span aria-hidden="true">↓</span></a><a class="button subtle" href="#ressources" data-i18n="help">Trouver du soutien</a></div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="visual-caption"><span data-i18n="visualTitle">LES REPÈRES</span><span>01 — 04</span></div>
+        <div class="visual-track">
+          <div class="visual-stage" data-level="1"><span>01</span><strong data-i18n="level1">Cadre respectueux</strong><span>✓</span></div>
+          <div class="visual-stage" data-level="2"><span>02</span><strong data-i18n="level2">Vigilance</strong><span>•</span></div>
+          <div class="visual-stage" data-level="3"><span>03</span><strong data-i18n="level3">Alerte</strong><span>!</span></div>
+          <div class="visual-stage" data-level="4"><span>04</span><strong data-i18n="level4">Violences et danger</strong><span>!!</span></div>
+        </div>
+        <p data-i18n="visualFoot">Un repère qualitatif, pas un score.</p>
+      </div>
+    </section>
+    <div class="shell content">
+      <section class="intro" aria-labelledby="intro-title">
+        <div><span class="kicker" data-i18n="context">COMPRENDRE</span><h2 id="intro-title" data-i18n="introTitle">Un doctorat dans un cadre respectueux</h2></div>
+        <div><p data-i18n="introText">La relation d’encadrement repose sur une asymétrie institutionnelle. L’exigence scientifique n’implique ni humiliation, ni contrainte, ni atteinte à l’intégrité. Cet outil de sensibilisation aide à mettre des mots sur des situations vécues ou observées.</p><p class="note" data-i18n="note">Prototype de sensibilisation, non validé psychométriquement. Les niveaux sont des repères indicatifs, pas un diagnostic ni une qualification juridique.</p></div>
+      </section>
+      <section id="echelle" class="section" aria-labelledby="scale-title">
+        <div class="section-head"><div><span class="kicker" data-i18n="step1">01 / REPÉRER</span><h2 id="scale-title" data-i18n="scaleTitle">Les situations</h2></div><button id="print" class="button subtle" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7z"/></svg><span data-i18n="print">Imprimer / PDF</span></button></div>
+        <div class="filter"><label for="theme" data-i18n="filter">Thématique</label><select id="theme"><option value="" data-i18n="allThemes">Toutes les thématiques</option></select><span id="results" role="status" aria-live="polite"></span></div>
+        <div id="levels"></div>
+        <noscript>Activez JavaScript pour afficher les situations. / Enable JavaScript to display the situations.</noscript>
+      </section>
+      <section id="ressources" class="section" aria-labelledby="help-title">
+        <span class="kicker" data-i18n="step2">02 / SE FAIRE ACCOMPAGNER</span><h2 id="help-title" data-i18n="helpTitle">Vers qui se tourner ?</h2>
+        <div class="resources">
+          <article><span class="resource-icon" aria-hidden="true">01</span><h3 data-i18n="resource1Title">École doctorale</h3><p data-i18n="resource1">Comité de suivi individuel, direction de l’école doctorale ou personne référente indépendante de l’encadrement.</p></article>
+          <article><span class="resource-icon" aria-hidden="true">02</span><h3 data-i18n="resource2Title">Établissement et employeur</h3><p data-i18n="resource2">Dispositif de signalement, service de santé au travail, médecine de prévention, représentant·es du personnel ou organisation syndicale.</p></article>
+          <article><span class="resource-icon" aria-hidden="true">03</span><h3 data-i18n="resource3Title">Soutien extérieur</h3><p data-i18n="resource3">Associations spécialisées, professionnels de santé ou services d’aide aux victimes. En cas de danger immédiat, privilégier la mise en sécurité et les services d’urgence.</p></article>
+        </div>
+        <p class="support-note" data-i18n="supportNote">Il n’est pas nécessaire d’attendre qu’une situation s’aggrave pour en parler. Choisis un interlocuteur avec lequel tu te sens en confiance et renseigne-toi sur les modalités de confidentialité.</p>
+      </section>
+    </div>
+  </main>
+  <footer><div class="shell footer-inner"><div><strong>ViolenThese</strong><p data-i18n="footer">Version de travail 0.2 · Aucune donnée personnelle collectée.</p></div><a href="#main" data-i18n="backTop">Retour en haut ↑</a></div></footer>
+</body>
+</html>
