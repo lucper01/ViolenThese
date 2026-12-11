@@ -1,6 +1,6 @@
 # ViolenThese — Violentomètre de la thèse
 
-Version de travail 0.2 · Outil de sensibilisation aux violences et dysfonctionnements pouvant survenir durant le doctorat.
+Version de travail 0.3 · Outil de sensibilisation aux violences et dysfonctionnements pouvant survenir durant le doctorat.
 
 ## Fonctionnalités
 
@@ -9,6 +9,10 @@ Version de travail 0.2 · Outil de sensibilisation aux violences et dysfonctionn
 - Filtrage par thématique, interface responsive et impression PDF.
 - Menu Personnalisation : interface et situations intégralement bilingues (français/anglais), thème clair/sombre/système, texte agrandi, contraste fort, lecture facilitée et réduction des animations.
 - Préférences conservées dans le stockage local du navigateur ; aucun compte, aucune collecte de données personnelles, aucun service tiers.
+
+- Auto-questionnaire de 15 situations préoccupantes : réponses facultatives, résultat qualitatif déterminé par le signal confirmé le plus élevé, incertitudes distinguées des confirmations, orientations selon les réponses. Les réponses ne sont ni stockées ni transmises.
+- Ressources institutionnelles françaises vérifiées (MESR et Service Public).
+- Fichiers CSS et JS versionnés pour éviter les incompatibilités liées au cache après déploiement.
 
 ## Utilisation
 
